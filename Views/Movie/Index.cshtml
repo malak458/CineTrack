@@ -1,0 +1,68 @@
+@model IEnumerable<MonProjetMvc.Models.Movie>
+
+@{
+    ViewData["Title"] = "Liste des films";
+}
+
+<style>
+    .movie-list {
+        max-width: 820px;
+        margin: 3rem auto;
+        padding: 2rem;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+    }
+
+    .movie-list h1 {
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .movie-list table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .movie-list th,
+    .movie-list td {
+        padding: .9rem 1.1rem;
+        border-bottom: 1px solid #e5e7eb;
+        text-align: left;
+    }
+
+    .movie-list th {
+        background: #f3f6fa;
+    }
+
+    .movie-list tbody tr:hover {
+        background: #f8fafc;
+    }
+</style>
+
+<section class="movie-list">
+    <h1>Liste des films</h1>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Nom du film</th>
+                <th scope="col">Genre</th>
+                <th scope="col">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movie in Model)
+            {
+                <tr>
+                    <td>@movie.Id</td>
+                    <td>@movie.Name</td>
+                    <td>@(movie.Genre?.Name ?? "Aucun genre")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@movie.Id">Voir les détails</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

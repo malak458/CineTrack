@@ -1,0 +1,17 @@
+
+@model MonProjetMvc.Models.ViewModel.MovieCustomerViewModel
+
+<h1>@Model.Movie.Name</h1>
+
+<h2>Liste des clients</h2>
+
+<ul>
+    @foreach (var customer in Model.Customers)
+    {
+        <li>
+            <a href="/Movie/Details/@customer.Id">
+                @customer.Name
+            </a>
+        </li>
+    }
+</ul>

@@ -1,0 +1,17 @@
+
+@model MonProjetMvc.Models.ViewModel.MovieCustomerViewModel
+
+<h1>Détails du film</h1>
+
+<h2>Nom du film : @Model.Movie.Name</h2>
+
+<h3>Liste des clients</h3>
+
+<ul>
+    @foreach (var customer in Model.Customers)
+    {
+        <li>
+            <a asp-action="CustomerDetails" asp-route-id="@customer.Id">@customer.Name</a>
+        </li>
+    }
+</ul>
