@@ -137,3 +137,10 @@ C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\MonProjetMvc.csproj.AssemblyReferenc
 C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\MonProje.F706F17E.Up2Date
 C:\Users\T470\MonProjetMvc\bin\Debug\net8.0\MySqlConnector.dll
 C:\Users\T470\MonProjetMvc\bin\Debug\net8.0\Pomelo.EntityFrameworkCore.MySql.dll
+C:\Users\T470\MonProjetMvc\bin\Debug\net8.0\Data\Seed\genres.json
+C:\Users\T470\MonProjetMvc\bin\Debug\net8.0\DnsClient.dll
+C:\Users\T470\MonProjetMvc\bin\Debug\net8.0\MongoDB.Bson.dll
+C:\Users\T470\MonProjetMvc\bin\Debug\net8.0\MongoDB.Driver.dll
+C:\Users\T470\MonProjetMvc\bin\Debug\net8.0\SharpCompress.dll
+C:\Users\T470\MonProjetMvc\bin\Debug\net8.0\Snappier.dll
+C:\Users\T470\MonProjetMvc\bin\Debug\net8.0\ZstdSharp.dll

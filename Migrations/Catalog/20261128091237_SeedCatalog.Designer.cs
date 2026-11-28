@@ -3,17 +3,20 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using MonProjetMvc.Data;
 
 #nullable disable
 
-namespace MonProjetMvc.Migrations
+namespace MonProjetMvc.Migrations.Catalog
 {
     [DbContext(typeof(ApplicationDbContext))]
-    partial class ApplicationDbContextModelSnapshot : ModelSnapshot
+    [Migration("20261128091237_SeedCatalog")]
+    partial class SeedCatalog
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        /// <inheritdoc />
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -24,11 +27,9 @@ namespace MonProjetMvc.Migrations
 
             modelBuilder.Entity("MonProjetMvc.Models.Genre", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -41,18 +42,18 @@ namespace MonProjetMvc.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = new Guid("84ca0bcd-082c-49cb-aa77-ea2f1f5f8285"),
                             Name = "Action"
                         },
                         new
                         {
-                            Id = 2,
+                            Id = new Guid("79e6f638-d7e7-4f63-8365-f172cb925381"),
                             Name = "Drame"
                         },
                         new
                         {
-                            Id = 3,
-                            Name = "Comédie"
+                            Id = new Guid("3f2b8c4e-5a1d-4e7b-9c60-1d2e3f4a5b6c"),
+                            Name = "Science-fiction"
                         });
                 });
 
@@ -64,8 +65,11 @@ namespace MonProjetMvc.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("GenreId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("GenreId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsAvailable")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -76,13 +80,38 @@ namespace MonProjetMvc.Migrations
                     b.HasIndex("GenreId");
 
                     b.ToTable("Movies");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            GenreId = new Guid("3f2b8c4e-5a1d-4e7b-9c60-1d2e3f4a5b6c"),
+                            IsAvailable = true,
+                            Name = "Inception"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            GenreId = new Guid("84ca0bcd-082c-49cb-aa77-ea2f1f5f8285"),
+                            IsAvailable = true,
+                            Name = "Gladiator"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            GenreId = new Guid("3f2b8c4e-5a1d-4e7b-9c60-1d2e3f4a5b6c"),
+                            IsAvailable = true,
+                            Name = "Interstellar"
+                        });
                 });
 
             modelBuilder.Entity("MonProjetMvc.Models.Movie", b =>
                 {
                     b.HasOne("MonProjetMvc.Models.Genre", "Genre")
                         .WithMany("Movies")
-                        .HasForeignKey("GenreId");
+                        .HasForeignKey("GenreId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("Genre");
                 });

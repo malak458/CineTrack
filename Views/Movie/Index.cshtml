@@ -2,6 +2,12 @@
 
 @{
     ViewData["Title"] = "Liste des films";
+
+    // Valeurs envoyées par le contrôleur (action Index avec tri + pagination)
+    int page = ViewBag.Page;
+    int pageSize = ViewBag.PageSize;
+    int totalPages = ViewBag.TotalPages;
+    var sort = ViewData["CurrentSort"] as string;
 }
 
 <style>
@@ -42,12 +48,23 @@
 
 <section class="movie-list">
     <h1>Liste des films</h1>
+
+    <p><a asp-action="Create">Nouveau film</a></p>
+
     <table>
         <thead>
             <tr>
                 <th scope="col">Id</th>
-                <th scope="col">Nom du film</th>
-                <th scope="col">Genre</th>
+                <th scope="col">
+                    <a asp-action="Index"
+                       asp-route-sortOrder="@ViewData["NameSort"]"
+                       asp-route-pageSize="@pageSize">Nom du film</a>
+                </th>
+                <th scope="col">
+                    <a asp-action="Index"
+                       asp-route-sortOrder="@ViewData["GenreSort"]"
+                       asp-route-pageSize="@pageSize">Genre</a>
+                </th>
                 <th scope="col">Action</th>
             </tr>
         </thead>
@@ -59,10 +76,20 @@
                     <td>@movie.Name</td>
                     <td>@(movie.Genre?.Name ?? "Aucun genre")</td>
                     <td>
-                        <a asp-action="Details" asp-route-id="@movie.Id">Voir les détails</a>
+                        <a asp-action="Details" asp-route-id="@movie.Id">Détails</a> |
+                        <a asp-action="Edit" asp-route-id="@movie.Id">Modifier</a> |
+                        <a asp-action="Delete" asp-route-id="@movie.Id">Supprimer</a>
                     </td>
                 </tr>
             }
         </tbody>
     </table>
-</section>
+
+    <nav class="mt-3 text-center">
+        @if (page > 1)
+        {
+            <a asp-action="Index"
+            asp-route-sortOrder="@sort"
+            asp-route-page="@(page - 1)"
+            asp-route-pageSize="@pageSize">« Précédent</a>
+        }

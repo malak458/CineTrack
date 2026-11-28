@@ -1,17 +1,22 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+﻿using System;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace MonProjetMvc.Migrations
+namespace MonProjetMvc.Migrations.Rental
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class RentalInit : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.EnsureSchema(
+                name: "rental");
+
             migrationBuilder.CreateTable(
-                name: "Genres",
+                name: "Customers",
+                schema: "rental",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -20,20 +25,23 @@ namespace MonProjetMvc.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Genres", x => x.Id);
+                    table.PrimaryKey("PK_Customers", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Movies",
+                name: "Rentals",
+                schema: "rental",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    MovieId = table.Column<int>(type: "int", nullable: false),
+                    CustomerId = table.Column<int>(type: "int", nullable: false),
+                    RentedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Movies", x => x.Id);
+                    table.PrimaryKey("PK_Rentals", x => x.Id);
                 });
         }
 
@@ -41,10 +49,12 @@ namespace MonProjetMvc.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Genres");
+                name: "Customers",
+                schema: "rental");
 
             migrationBuilder.DropTable(
-                name: "Movies");
+                name: "Rentals",
+                schema: "rental");
         }
     }
 }

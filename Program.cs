@@ -1,41 +1,44 @@
 using Microsoft.EntityFrameworkCore;
+using MongoDB.Driver;
 using MonProjetMvc.Data;
-
-
+using MonProjetMvc.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Deux contextes SQL Server, deux bases
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")
-    ));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<RentalDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection2")));
+
+builder.Services.AddScoped<RentalService>();
+
+// MongoDB
+builder.Services.Configure<MongoSettings>(builder.Configuration.GetSection("MongoDb"));
+builder.Services.AddSingleton<IMongoClient>(sp =>
+{
+    var s = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<MongoSettings>>().Value;
+    return new MongoClient(s.ConnectionString);
+});
+builder.Services.AddSingleton<ReviewService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
-app.UseRouting();//dispatcher po
-app.MapControllers();
-
+app.UseRouting();
 app.UseAuthorization();
-//Convention-based Routing
-app.MapControllerRoute(
-    name: "released",
-    pattern: "Movie/released/{year}/{month}",
-    defaults: new { controller = "Movie", action = "ByRelease" }
-);
-//pattern jdid avec mapCont personnalise/attribut
+
+app.MapControllers();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
