@@ -16,11 +16,6 @@ C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\MonProjetMvc.RazorAssemblyInfo.cs
 C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\MonProjetMvc.sourcelink.json
 C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\staticwebassets.build.json
 C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\staticwebassets.development.json
-C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\staticwebassets\msbuild.MonProjetMvc.Microsoft.AspNetCore.StaticWebAssets.props
-C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\staticwebassets\msbuild.build.MonProjetMvc.props
-C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.MonProjetMvc.props
-C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.MonProjetMvc.props
-C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\staticwebassets.pack.json
 C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\scopedcss\bundle\MonProjetMvc.styles.css
 C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\scopedcss\projectbundle\MonProjetMvc.bundle.scp.css
@@ -144,3 +139,11 @@ C:\Users\T470\MonProjetMvc\bin\Debug\net8.0\MongoDB.Driver.dll
 C:\Users\T470\MonProjetMvc\bin\Debug\net8.0\SharpCompress.dll
 C:\Users\T470\MonProjetMvc\bin\Debug\net8.0\Snappier.dll
 C:\Users\T470\MonProjetMvc\bin\Debug\net8.0\ZstdSharp.dll
+C:\Users\T470\MonProjetMvc\bin\Debug\net8.0\MonProjetMvc.staticwebassets.endpoints.json
+C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\rjimswa.dswa.cache.json
+C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\staticwebassets.build.json.cache
+C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+C:\Users\T470\MonProjetMvc\obj\Debug\net8.0\swae.build.ex.cache

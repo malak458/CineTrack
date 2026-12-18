@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using MonProjetMvc.Models;
 using System.Text.Json;
-using System.Text.Json;
+
 
 namespace MonProjetMvc.Data
 {
@@ -20,11 +20,9 @@ namespace MonProjetMvc.Data
 {
     base.OnModelCreating(mb);
 
-    mb.Entity<Movie>()
-      .HasOne(m => m.Genre)
-      .WithMany(g => g.Movies)
-      .HasForeignKey(m => m.GenreId)
-      .OnDelete(DeleteBehavior.Restrict);
+    mb.Entity<Movie>().HasOne(m => m.Genre).WithMany(g => g.Movies)
+    .HasForeignKey(m => m.GenreId)
+    .OnDelete(DeleteBehavior.Restrict);
 
     // --- Seed des genres depuis le JSON ---
     var path = Path.Combine(AppContext.BaseDirectory, "Data", "Seed", "genres.json");

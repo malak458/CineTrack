@@ -25,8 +25,6 @@ public class RentalService
         var movie = await _catalog.Movies.FindAsync(movieId);
         if (movie == null) return "Film introuvable.";
         if (!movie.IsAvailable) return "Ce film n'est pas disponible.";
-
-        // 2. Réserver le film (base catalogue)
         movie.IsAvailable = false;
         try
         {
@@ -36,8 +34,6 @@ public class RentalService
         {
             return "Ce film vient d'être loué par quelqu'un d'autre.";
         }
-
-        // 3. Créer la location (base location)
         try
         {
             _rental.Rentals.Add(new Rental
@@ -50,12 +46,12 @@ public class RentalService
         }
         catch
         {
-            // 4. Compensation : on annule l'étape 2
+            //  Compensation : on annule l'étape 2
             movie.IsAvailable = true;
             await _catalog.SaveChangesAsync();
             return "La location a échoué, réessayez.";
         }
 
-        return null; // succès
+        return null;
     }
 }

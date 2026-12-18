@@ -14,16 +14,12 @@ public class CustomerController : Controller
 
     public async Task<IActionResult> Index()
     {
-        // Méthode 1 : Include (entités complètes)
-        var q1 = _db.Customers.AsNoTracking()
-                     .Include(c => c.MembershipType)
-                     .OrderBy(c => c.Name);
+        
+        var q1 = _db.Customers.AsNoTracking().Include(c => c.MembershipType).OrderBy(c => c.Name);
 
-        // Méthode 2 : Select vers un ViewModel (colonnes utiles seulement)
-        var q2 = _db.Customers.AsNoTracking()
-                     .OrderBy(c => c.Name)
-                     .Select(c => new CustomerListItemViewModel
-                     {
+        
+        var q2 = _db.Customers.AsNoTracking().OrderBy(c => c.Name).Select(c => new CustomerListItemViewModel
+        {
                          Id = c.Id,
                          Name = c.Name,
                          Email = c.Email,
