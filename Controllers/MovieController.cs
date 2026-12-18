@@ -5,6 +5,7 @@ using MonProjetMvc.Data;
 using MonProjetMvc.Models;
 using MonProjetMvc.Models.ViewModel;
 using MonProjetMvc.Services;
+using MonProjetMvc.Repositories;
 
 namespace MonProjetMvc.Controllers
 {
@@ -12,11 +13,11 @@ namespace MonProjetMvc.Controllers
     {
         private readonly ApplicationDbContext _db;
         private readonly RentalDbContext _rentalDb;
-        private readonly ReviewService _reviews;
+        private readonly IReviewRepository _reviews;
         private readonly RentalService _rentalService;
 
         public MovieController(ApplicationDbContext db, RentalDbContext rentalDb,
-                               ReviewService reviews, RentalService rentalService)
+                               IReviewRepository reviews, RentalService rentalService)
         {
             _db = db; _rentalDb = rentalDb; _reviews = reviews; _rentalService = rentalService;
         }
@@ -28,7 +29,7 @@ namespace MonProjetMvc.Controllers
                 "Id", "Name", selected);
         }
 
-        // INDEX : tri + pagination
+        
         public async Task<IActionResult> Index(string? sortOrder, int page = 1, int pageSize = 5)
         {
             ViewData["CurrentSort"] = sortOrder;
@@ -54,7 +55,7 @@ namespace MonProjetMvc.Controllers
             return View(items);
         }
 
-        // DETAILS : film (SQL Server) + avis et moyenne (MongoDB) + clients (base location)
+        
         public async Task<IActionResult> Details(int id)
         {
             var movie = await _db.Movies.AsNoTracking().Include(m => m.Genre)
@@ -74,7 +75,7 @@ namespace MonProjetMvc.Controllers
             return View(vm);
         }
 
-        // CREATE
+       
         public async Task<IActionResult> Create()
         {
             await LoadGenresAsync();
@@ -95,7 +96,7 @@ namespace MonProjetMvc.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // EDIT
+       
         public async Task<IActionResult> Edit(int id)
         {
             var movie = await _db.Movies.FindAsync(id);

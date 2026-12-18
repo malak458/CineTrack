@@ -1,29 +1,35 @@
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using MonProjetMvc.Models;
+using MonProjetMvc.Services;
 
-namespace MonProjetMvc.Services;
+namespace MonProjetMvc.Repositories;
 
-public class ReviewService
+
+public interface IReviewRepository
+{
+    Task<List<Review>> GetByMovieAsync(int movieId);
+    Task AddAsync(Review review);
+    Task<double> GetAverageAsync(int movieId);
+}
+
+public class ReviewRepository : IReviewRepository
 {
     private readonly IMongoCollection<Review> _reviews;
 
-    public ReviewService(IMongoClient client, IOptions<MongoSettings> opt)
+    public ReviewRepository(IMongoClient client, IOptions<MongoSettings> options)
     {
-        var db = client.GetDatabase(opt.Value.Database);
-        _reviews = db.GetCollection<Review>(opt.Value.ReviewsCollection);
+        var db = client.GetDatabase(options.Value.Database);
+        _reviews = db.GetCollection<Review>(options.Value.ReviewsCollection);
     }
 
-    // 1. Tous les avis d'un film
     public async Task<List<Review>> GetByMovieAsync(int movieId)
         => await _reviews.Find(r => r.MovieId == movieId)
                          .SortByDescending(r => r.CreatedAt)
                          .ToListAsync();
 
-    // 2. Insérer un avis
     public Task AddAsync(Review review) => _reviews.InsertOneAsync(review);
 
-    // 3. Moyenne des notes (agrégation côté serveur MongoDB)
     public async Task<double> GetAverageAsync(int movieId)
     {
         var result = await _reviews.Aggregate()
