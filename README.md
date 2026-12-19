@@ -7,6 +7,7 @@
 Application web de location de films en **ASP.NET Core 8 MVC**, centrée sur l'architecture backend : couches Service et Repository, trois bases SQL Server, MongoDB, requêtes LINQ et authentification avec Identity.
 
 Un client connecté loue un film disponible, l'administrateur gère le catalogue. L'interface est volontairement simple (Razor et Bootstrap) : le projet se concentre sur la logique serveur.
+[Consulter le rapport](./doc/rapport.pdf)
 
 
 
@@ -70,6 +71,8 @@ MonProjetMvc/
 ├── Controllers/        Contrôleurs MVC (aucun accès direct aux DbContext)
 ├── Models/             Entités et ApplicationUser
 │   └── ViewModel/      ViewModels et enregistrements de projection
+ doc/
+│   └── rapport.pdf
 ├── Data/               DbContexts, seed Identity, fichiers de seed JSON
 ├── Repositories/       IGenericRepository, GenericRepository, IUnitOfWork,
 │                       IMovieRepository, IReviewRepository
