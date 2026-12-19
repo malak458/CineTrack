@@ -7,7 +7,7 @@
 Application web de location de films en **ASP.NET Core 8 MVC**, centrée sur l'architecture backend : couches Service et Repository, trois bases SQL Server, MongoDB, requêtes LINQ et authentification avec Identity.
 
 Un client connecté loue un film disponible, l'administrateur gère le catalogue. L'interface est volontairement simple (Razor et Bootstrap) : le projet se concentre sur la logique serveur.
-[Consulter le rapport](./Docs/Compte_rendu_TP4_DotNet_LaTeX (6)_compressed (1).pdf)
+[Consulter le rapport](<./Docs/Compte_rendu_TP4_DotNet_LaTeX (6)_compressed (1).pdf>)
 
 
 ## Fonctionnalités
