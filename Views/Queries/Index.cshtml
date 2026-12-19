@@ -1,0 +1,28 @@
+@model MonProjetMvc.Models.ViewModel.QueriesVm
+@{ ViewData["Title"] = "Requêtes LINQ"; }
+<h2>Requêtes LINQ (genre : @Model.GenreName)</h2>
+
+<h5>I.4-1 Films du genre (par nom)</h5>
+<ul>@foreach (var m in Model.ByGenreName) { <li>@m.Name</li> }</ul>
+<h5>I.4-2 Tri nom puis genre</h5>
+<ul>@foreach (var m in Model.OrderedByNameThenGenre) { <li>@m.Name (@m.Genre?.Name)</li> }</ul>
+<h5>I.4-3 Par GenreId</h5>
+<ul>@foreach (var m in Model.ByGenreId) { <li>@m.Name</li> }</ul>
+<h5>I.4-4 Disponibles du genre, paginé (page @Model.AvailablePaged?.Page / @Model.AvailablePaged?.TotalPages)</h5>
+<ul>@foreach (var m in Model.AvailablePaged!.Items) { <li>@m.Name</li> }</ul>
+<h5>5. Liste (projection)</h5>
+<ul>@foreach (var m in Model.MovieList) { <li>@m.Name – @m.GenreName – @(m.IsAvailable ? "disponible" : "loué")</li> }</ul>
+<h5>6. Films par genre</h5>
+<ul>@foreach (var c in Model.CountByGenre) { <li>@c.GenreName : @c.MovieCount</li> }</ul>
+<h5>7. Recherche (genre courant, mot-clé facultatif)</h5>
+<ul>@foreach (var m in Model.SearchResult) { <li>@m.Name</li> }</ul>
+<h5>8. Genre supprimable ?</h5>
+<p>@(Model.CanDeleteGenre ? "Oui" : "Non")</p>
+<h5>9. Dernières locations du client</h5>
+<ul>@foreach (var r in Model.LastRentals) { <li>@r.MovieTitle – @r.RentedAt.ToString("dd/MM/yyyy HH:mm")</li> }</ul>
+<h5>10. Films les plus loués</h5>
+<ul>@foreach (var r in Model.MostRented) { <li>@r.MovieTitle : @r.RentalCount</li> }</ul>
+<h5>11. Jamais loués</h5>
+<ul>@foreach (var m in Model.NeverRented) { <li>@m.Name</li> }</ul>
+<h5>12. Moyenne de locations par client</h5>
+<p>@Model.AverageRentals.ToString("0.00")</p>

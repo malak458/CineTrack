@@ -1,0 +1,5 @@
+@model MonProjetMvc.Models.ViewModel.RentalHistoryItemVm
+<h2>Location n° @Model.RentalId</h2>
+<p>Film : <strong>@Model.MovieTitle</strong></p>
+<p>Date : @Model.RentedAt.ToString("dd/MM/yyyy HH:mm")</p>
+<a asp-action="MesLocations">Retour</a>

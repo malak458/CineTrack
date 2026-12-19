@@ -24,7 +24,7 @@ namespace MonProjetMvc.Data
     .HasForeignKey(m => m.GenreId)
     .OnDelete(DeleteBehavior.Restrict);
 
-    // --- Seed des genres depuis le JSON ---
+   
     var path = Path.Combine(AppContext.BaseDirectory, "Data", "Seed", "genres.json");
     var genres = JsonSerializer.Deserialize<List<Genre>>(
         File.ReadAllText(path),

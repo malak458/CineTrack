@@ -1,12 +1,23 @@
 @model List<MonProjetMvc.Models.Genre>
 <h2>Genres</h2>
-<p><a asp-action="Create">Nouveau genre</a></p>
+@if (TempData["Error"] != null) { <div class="alert alert-danger">@TempData["Error"]</div> }
+@if (User.IsInRole("Admin")) { <p><a asp-action="Create">Nouveau genre</a></p> }
 <table class="table">
-    <thead><tr><th>Id</th><th>Nom</th></tr></thead>
+    <thead><tr><th>Nom</th><th></th></tr></thead>
     <tbody>
     @foreach (var g in Model)
     {
-        <tr><td>@g.Id</td><td>@g.Name</td></tr>
+        <tr>
+            <td>@g.Name</td>
+            <td>
+                @if (User.IsInRole("Admin"))
+                {
+                    <form asp-action="Delete" asp-route-id="@g.Id" method="post">
+                        <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                    </form>
+                }
+            </td>
+        </tr>
     }
     </tbody>
 </table>

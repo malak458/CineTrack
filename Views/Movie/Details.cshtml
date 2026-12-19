@@ -9,17 +9,27 @@
 
 @if (Model.Movie.IsAvailable)
 {
-    <form asp-action="Rent" method="post" class="mb-4">
-        <input type="hidden" name="movieId" value="@Model.Movie.Id" />
-        <select name="customerId" class="form-control d-inline-block w-auto" asp-items="Model.Customers"></select>
-        <button type="submit" class="btn btn-success">Louer</button>
-    </form>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <form asp-controller="Rental" asp-action="Louer"
+              asp-route-movieId="@Model.Movie.Id" method="post">
+            <button type="submit" class="btn btn-success">Louer</button>
+        </form>
+    }
+    else
+    {
+        <p>
+            <a asp-area="Identity" asp-page="/Account/Login"
+               asp-route-returnUrl="@Url.Action("Details", "Movie", new { id = Model.Movie.Id })">
+                Connectez-vous pour louer ce film
+            </a>
+        </p>
+    }
 }
 else
 {
     <p class="text-muted">Ce film est actuellement loué.</p>
 }
-
 <h3>Avis</h3>
 @foreach (var r in Model.Reviews)
 {

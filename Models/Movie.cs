@@ -17,5 +17,5 @@ public class Movie
     public bool IsAvailable { get; set; } = true;
 
     [Timestamp]
-    public byte[]? RowVersion { get; set; }   // concurrence optimiste (étape 4.2)
+    public byte[]? RowVersion { get; set; }   
 }

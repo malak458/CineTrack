@@ -10,6 +10,7 @@
 </head>
 <body>
     <header>
+       
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">MonProjetMvc</a>
@@ -26,6 +27,32 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                     </ul>
+                    <div class="d-flex align-items-center gap-3">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="d-flex align-items-center gap-2">
+            <span class="rounded-circle bg-success"
+                  style="width: 9px; height: 9px;"></span>
+
+            <div class="d-flex flex-column">
+                <span class="fw-semibold text-dark">
+                    @User.Identity.Name
+                </span>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <span class="badge bg-primary">Administrateur</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">Client</span>
+                }
+            </div>
+        </div>
+    }
+
+    <partial name="_LoginPartial" />
+</div>
                 </div>
             </div>
         </nav>
@@ -37,6 +64,7 @@
     </div>
 
     <footer class="border-top footer text-muted">
+        
         <div class="container">
             &copy; 2026 - MonProjetMvc - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>

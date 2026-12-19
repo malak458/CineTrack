@@ -19,7 +19,7 @@ public class RentalDbContext : DbContext
           .HasOne(c => c.MembershipType)
           .WithMany()
           .HasForeignKey(c => c.MembershipTypeId)
-          .OnDelete(DeleteBehavior.Restrict);   // on ne supprime pas un abonnement utilisé
+          .OnDelete(DeleteBehavior.Restrict);  
 
     mb.Entity<Rental>()
       .HasOne(r => r.Customer)
