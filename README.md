@@ -98,5 +98,5 @@ MonProjetMvc/
 
 ## Auteure
 
-Projet réalisé dans le cadre du cours *Frameworks de développement* (TP1 à TP4).
+Projet réalisé dans le cadre du module *Frameworks de développement* .
 GitHub : [@malak458](https://github.com/malak458)
