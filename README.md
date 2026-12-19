@@ -8,11 +8,7 @@ Application web de location de films en **ASP.NET Core 8 MVC**, centrée sur l'a
 
 Un client connecté loue un film disponible, l'administrateur gère le catalogue. L'interface est volontairement simple (Razor et Bootstrap) : le projet se concentre sur la logique serveur.
 
-## Captures d'écran
 
-| Catalogue | Détails et location | Espace admin |
-|---|---|---|
-| ![Catalogue](docs/screenshots/catalogue.png) | ![Détails](docs/screenshots/details.png) | ![Admin](docs/screenshots/admin.png) |
 
 ## Fonctionnalités
 
